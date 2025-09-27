@@ -1,0 +1,357 @@
+{
+  "crops": {
+    "rice": {
+      "scientific_name": "Oryza sativa",
+      "family": "Poaceae",
+      "season": "Primarily Kharif (June-November), but also grown in Rabi/Boro season in some states.",
+      "climate": "Requires a hot and humid climate. Ideal temperature range is 21-37°C. Thrives in areas with heavy annual rainfall (150-300 cm).",
+      "soil": {
+        "type": "Clayey loam, alluvial soils with good water retention capacity are ideal. Can tolerate a wide range of soils.",
+        "ph": "5.5-7.0",
+        "drainage": "Poor drainage is preferred as it is grown under submerged conditions for a major part of its life."
+      },
+      "water_requirement": "1500-2500mm annually. Requires continuous standing water (5 cm) during the growth period.",
+      "fertilizer": {
+        "npk": "120:60:60 kg/ha for HYVs (High Yielding Varieties). N is often applied in split doses.",
+        "organic": "10-12 tonnes of Farm Yard Manure (FYM) or compost per hectare during land preparation.",
+        "micronutrients": "Zinc Sulphate (25 kg/ha) is commonly applied in deficient soils. Iron is also crucial."
+      },
+      "planting": {
+        "method": "Transplanting of seedlings from a nursery is most common. Direct Seeding (wet or dry) is also practiced.",
+        "spacing": "20cm x 15cm for transplanted crop.",
+        "depth": "2-3cm for seedlings.",
+        "seed_rate": "25-30 kg/ha for transplanting, 60-80 kg/ha for direct seeding."
+      },
+      "diseases": [
+        {"name": "Blast", "cause": "Pyricularia oryzae", "symptoms": "Spindle-shaped spots on leaves, neck and node rotting ('neck blast').", "control": "Seed treatment with Tricyclazole, spray Carbendazim or Tricyclazole."},
+        {"name": "Bacterial Leaf Blight (BLB)", "cause": "Xanthomonas oryzae pv. oryzae", "symptoms": "Water-soaked lesions starting from leaf tip and margins, turning yellow and drying.", "control": "Use of resistant varieties, balanced fertilization, spray Streptocycline + Copper oxychloride."},
+        {"name": "Sheath Blight", "cause": "Rhizoctonia solani", "symptoms": "Greenish-grey lesions on the leaf sheath near the water line, which enlarge and can kill the plant.", "control": "Avoid dense planting, spray Validamycin or Hexaconazole."}
+      ],
+      "pests": [
+        {"name": "Yellow Stem Borer", "scientific": "Scirpophaga incertulas", "damage": "Causes 'dead hearts' in vegetative stage and 'white ears' in reproductive stage.", "control": "Pheromone traps, application of Fipronil or Cartap hydrochloride granules."},
+        {"name": "Brown Plant Hopper (BPH)", "scientific": "Nilaparvata lugens", "damage": "Sucks sap from the base, causing yellowing and drying of the plant, a condition called 'hopper burn'.", "control": "Alternate wetting and drying of fields, spray Imidacloprid or Buprofezin."},
+        {"name": "Leaf Folder", "scientific": "Cnaphalocrocis medinalis", "damage": "Larva folds leaves longitudinally and scrapes the green tissue, causing white streaks.", "control": "Avoid excess nitrogen, spray Chlorantraniliprole or Fipronil."}
+      ],
+      "harvesting": {
+        "time": "110-150 days after planting, depending on the variety.",
+        "indicators": "80-85% of panicles turn golden yellow, grains are hard.",
+        "method": "Manual harvesting with sickles or mechanical harvesting with combine harvesters."
+      },
+      "yield": "4-6 tonnes per hectare for irrigated HYVs.",
+      "storage": "Grains must be dried to 14% moisture content for safe long-term storage in gunny bags or bins.",
+      "nutritional_value": {
+        "carbohydrates": "78g per 100g",
+        "protein": "7g per 100g",
+        "calories": "365 per 100g"
+      },
+      "market_uses": ["Staple food for over half of India's population", "Puffed rice (Murmura)", "Flattened rice (Poha)", "Rice flour", "Rice bran oil", "Animal feed"]
+    },
+    "wheat": {
+      "scientific_name": "Triticum aestivum",
+      "family": "Poaceae",
+      "season": "Rabi (sown in October-December, harvested in March-May).",
+      "climate": "Requires a cool, dry climate during growth and a warm, sunny period during ripening. Ideal temperature is 15-25°C.",
+      "soil": {
+        "type": "Well-drained loamy and clay loamy soils. Alluvial soils of the Indo-Gangetic plains are perfect.",
+        "ph": "6.0-7.5",
+        "drainage": "Good drainage is essential as it is sensitive to waterlogging."
+      },
+      "water_requirement": "450-650mm. Requires timely irrigation at critical stages like Crown Root Initiation (CRI), tillering, and grain filling.",
+      "fertilizer": {
+        "npk": "120:60:40 kg/ha. N is applied in split doses (basal, first and second irrigation).",
+        "organic": "10-15 tonnes FYM per hectare during land preparation.",
+        "micronutrients": "Zinc and Boron are important. Zinc Sulphate at 20-25 kg/ha as a basal dose."
+      },
+      "planting": {
+        "method": "Line sowing using a seed drill is most effective. Broadcasting is also practiced but is less efficient.",
+        "spacing": "20-22.5cm between rows.",
+        "depth": "4-5cm.",
+        "seed_rate": "100-125 kg/ha."
+      },
+      "diseases": [
+        {"name": "Rusts (Yellow/Stripe, Brown/Leaf, Black/Stem)", "cause": "Puccinia species", "symptoms": "Pustules of different colors (yellow, orange-brown, black) on leaves and stems.", "control": "Growing resistant varieties, timely spray of Propiconazole or Tebuconazole."},
+        {"name": "Loose Smut", "cause": "Ustilago tritici", "symptoms": "The entire ear head is converted into a black powdery mass.", "control": "Seed treatment with Carboxin or Tebuconazole. Roguing of infected plants."},
+        {"name": "Powdery Mildew", "cause": "Erysiphe graminis", "symptoms": "White powdery growth on leaves and other green parts.", "control": "Spray wettable sulphur or Propiconazole."}
+      ],
+      "pests": [
+        {"name": "Aphids", "scientific": "Rhopalosiphum maidis", "damage": "Suck sap from leaves and ears, causing yellowing and stunted growth. Secrete honeydew.", "control": "Spray Imidacloprid or Thiamethoxam."},
+        {"name": "Termites", "scientific": "Odontotermes obesus", "damage": "Damage roots and stems at the ground level, leading to plant death.", "control": "Seed treatment with Fipronil, soil application of Chlorpyrifos before sowing."}
+      ],
+      "harvesting": {
+        "time": "120-140 days after sowing.",
+        "indicators": "Plants turn golden yellow and brittle. Grains are hard and contain ~20% moisture.",
+        "method": "Manual harvesting with sickles or fully mechanized with combine harvesters."
+      },
+      "yield": "3.5-5.5 tonnes per hectare under irrigated conditions.",
+      "storage": "Grains should be dried to 10-12% moisture level for safe storage.",
+      "nutritional_value": {
+        "carbohydrates": "71g per 100g",
+        "protein": "13g per 100g",
+        "calories": "339 per 100g"
+      },
+      "market_uses": ["Flour for Roti/Chapatti (Atta)", "Semolina (Suji/Rava)", "Bread, biscuits, and bakery products", "Pasta", "Animal feed", "Straw for cattle fodder"]
+    },
+    "sugarcane": {
+      "scientific_name": "Saccharum officinarum",
+      "family": "Poaceae",
+      "season": "Planted in different seasons: Eksali (12 months, Jan-Feb), Adsali (16-18 months, July-Aug), Pre-seasonal (Oct-Nov).",
+      "climate": "Hot and humid climate with long sunny days. Ideal temperature 26-32°C. Requires high rainfall (750-1200mm).",
+      "soil": {
+        "type": "Well-drained, deep, loamy soils are best. Can grow in a variety of soils from sandy loam to clay loam.",
+        "ph": "6.5-7.5",
+        "drainage": "Good drainage is crucial to prevent root diseases."
+      },
+      "water_requirement": "1500-2500mm. It is a high water-consuming crop, often grown with furrow irrigation or drip irrigation.",
+      "fertilizer": {
+        "npk": "250:100:150 kg/ha for Eksali crop. Doses vary significantly based on season and region.",
+        "organic": "20-25 tonnes FYM per hectare. Press mud from sugar factories is also used extensively.",
+        "micronutrients": "Iron, Manganese, and Zinc."
+      },
+      "planting": {
+        "method": "Planting of stem cuttings (setts) with 2-3 buds in furrows.",
+        "spacing": "90-120cm between rows.",
+        "depth": "5-10cm.",
+        "seed_rate": "6-8 tonnes of setts per hectare."
+      },
+      "diseases": [
+        {"name": "Red Rot", "cause": "Colletotrichum falcatum", "symptoms": "Reddening of internal tissues with crosswise white patches, sour alcoholic smell.", "control": "Use of disease-free setts, resistant varieties, hot water treatment of setts."},
+        {"name": "Smut", "cause": "Ustilago scitaminea", "symptoms": "A long, black, whip-like structure emerges from the central shoot.", "control": "Roguing and destroying infected plants, sett treatment with fungicides."}
+      ],
+      "pests": [
+        {"name": "Early Shoot Borer", "scientific": "Chilo infuscatellus", "damage": "Larva bores into the shoot base, causing 'dead heart' in young plants.", "control": "Trash mulching, soil application of Chlorantraniliprole or Fipronil granules."},
+        {"name": "Top Borer", "scientific": "Scirpophaga excerptalis", "damage": "Larva bores into the top of the cane, causing 'bunchy top' appearance and shot holes in leaves.", "control": "Release of biological control agents like Isotima javensis, mechanical collection of egg masses."}
+      ],
+      "harvesting": {
+        "time": "12-18 months depending on the planting season and variety.",
+        "indicators": "Leaves turn yellow, canes stop growing, Brix reading of 18-20% indicates maturity.",
+        "method": "Manual harvesting using heavy knives. Mechanical harvesters are used in large farms."
+      },
+      "yield": "80-120 tonnes per hectare.",
+      "storage": "Harvested cane must be crushed within 24-48 hours to prevent sugar loss.",
+      "nutritional_value": {
+        "sucrose": "10-18% of cane weight",
+        "fiber": "10-15% (Bagasse)",
+        "calories": "20 per 28g (sugarcane juice)"
+      },
+      "market_uses": ["Production of Sugar (Sucrose)", "Jaggery (Gur)", "Molasses for alcohol and ethanol production", "Bagasse for co-generation of power and paper making", "Press mud as fertilizer"]
+    },
+    "cotton": {
+      "scientific_name": "Gossypium spp.",
+      "family": "Malvaceae",
+      "season": "Kharif (sown in April-June, harvested in October-January).",
+      "climate": "Requires a warm climate with a long frost-free period (at least 200 days). Bright sunshine is needed during fruiting.",
+      "soil": {
+        "type": "Black cotton soils (Regur) of the Deccan plateau are ideal due to their high moisture retention. Also grown in alluvial soils.",
+        "ph": "6.0-8.0",
+        "drainage": "Requires well-drained soil."
+      },
+      "water_requirement": "700-1200mm. Mostly grown as a rainfed crop, but supplementary irrigation improves yield.",
+      "fertilizer": {
+        "npk": "80:40:40 kg/ha for rainfed conditions; 120:60:60 kg/ha for irrigated conditions.",
+        "organic": "12-15 tonnes FYM per hectare.",
+        "micronutrients": "Magnesium, Sulphur, and Boron."
+      },
+      "planting": {
+        "method": "Dibbling of seeds on ridges or flatbeds.",
+        "spacing": "Varies with variety: 90cm x 60cm for hybrids, closer for local varieties.",
+        "depth": "3-5cm.",
+        "seed_rate": "2.5-3.5 kg/ha for Bt hybrids."
+      },
+      "diseases": [
+        {"name": "Bacterial Blight", "cause": "Xanthomonas citri pv. malvacearum", "symptoms": "Water-soaked, angular spots on leaves ('angular leaf spot'), stems, and bolls.", "control": "Acid delinting of seeds, spray Streptocycline + Copper oxychloride."},
+        {"name": "Fusarium Wilt", "cause": "Fusarium oxysporum f.sp. vasinfectum", "symptoms": "Yellowing, wilting of plants, and discoloration of vascular tissues.", "control": "Use of resistant varieties, crop rotation, seed treatment with Trichoderma viride."}
+      ],
+      "pests": [
+        {"name": "Pink Bollworm", "scientific": "Pectinophora gossypiella", "damage": "Larva enters bolls, feeds on seeds, stains lint, and causes premature boll opening.", "control": "Use of Bt cotton, pheromone traps for monitoring, spray of insecticides like Thiodicarb at the right stage."},
+        {"name": "Whitefly", "scientific": "Bemisia tabaci", "damage": "Sucks sap, causes yellowing, and transmits Cotton Leaf Curl Virus. Secretes honeydew leading to sooty mold.", "control": "Yellow sticky traps, spray of Diafenthiuron or Spiromesifen."},
+        {"name": "Aphids & Jassids", "scientific": "Aphis gossypii & Amrasca biguttula biguttula", "damage": "Sap sucking from leaves causes curling ('hopper burn' by jassids) and stunted growth.", "control": "Seed treatment with Imidacloprid, spray of Acetamiprid or Flonicamid."}
+      ],
+      "harvesting": {
+        "time": "160-180 days after sowing.",
+        "indicators": "Bolls are fully mature and have burst open, exposing the white fluffy lint.",
+        "method": "Manual picking is done in 3-4 intervals as bolls mature at different times."
+      },
+      "yield": "1.5-2.5 tonnes per hectare (seed cotton).",
+      "storage": "Seed cotton is stored in a dry place before ginning to separate lint from seed.",
+      "nutritional_value": {
+        "cottonseed_oil_protein": "20-22%",
+        "cottonseed_oil_oil": "18-20%",
+        "lint_cellulose": "95%"
+      },
+      "market_uses": ["Lint (fiber) for textile industry", "Cottonseed for oil extraction", "Cottonseed cake as cattle feed", "Linters for paper and plastics"]
+    },
+    "chickpea": {
+      "scientific_name": "Cicer arietinum",
+      "family": "Fabaceae",
+      "season": "Rabi (sown in October-November, harvested in February-March).",
+      "climate": "A cool, dry climate is ideal. It is highly susceptible to frost at the flowering stage. Temperature: 18-28°C.",
+      "soil": {
+        "type": "Well-drained, light to heavy soils. Sandy loam to clay loam are best.",
+        "ph": "6.0-8.0",
+        "drainage": "Good drainage is essential."
+      },
+      "water_requirement": "200-400mm. Primarily grown as a rainfed crop on residual soil moisture. One or two irrigations can boost yield significantly.",
+      "fertilizer": {
+        "npk": "20:60:20 kg/ha. As a legume, it fixes atmospheric nitrogen, so it needs only a starter dose of N.",
+        "organic": "5 tonnes FYM per hectare.",
+        "micronutrients": "Sulphur and Zinc."
+      },
+      "planting": {
+        "method": "Line sowing using a seed drill.",
+        "spacing": "30cm x 10cm.",
+        "depth": "8-10cm for better moisture access.",
+        "seed_rate": "75-100 kg/ha depending on seed size."
+      },
+      "diseases": [
+        {"name": "Wilt", "cause": "Fusarium oxysporum f.sp. ciceris", "symptoms": "Drooping of leaves followed by sudden wilting and death of the entire plant. Vascular tissues turn black.", "control": "Use of resistant varieties, deep summer ploughing, seed treatment with Trichoderma viride."},
+        {"name": "Ascochyta Blight", "cause": "Ascochyta rabiei", "symptoms": "Circular spots on leaves, stems, and pods with dark margins.", "control": "Clean cultivation, seed treatment, spray of Chlorothalonil."}
+      ],
+      "pests": [
+        {"name": "Pod Borer", "scientific": "Helicoverpa armigera", "damage": "The most damaging pest. Larva feeds on leaves, flowers, and bores into pods to eat the developing seeds.", "control": "Pheromone traps, bird perches, NPV spray, or chemical spray of Emamectin benzoate or Chlorantraniliprole."}
+      ],
+      "harvesting": {
+        "time": "110-130 days after sowing.",
+        "indicators": "Leaves turn yellowish-brown and start shedding. Pods are dry.",
+        "method": "Plants are uprooted or cut with sickles, stacked to dry, and then threshed."
+      },
+      "yield": "1.5-2.5 tonnes per hectare.",
+      "storage": "Seeds must be dried to 8-10% moisture before storage.",
+      "nutritional_value": {
+        "carbohydrates": "61g per 100g",
+        "protein": "19g per 100g",
+        "calories": "364 per 100g",
+        "fiber": "17g per 100g"
+      },
+      "market_uses": ["Consumed as whole grain (Chana)", "Split pulse (Chana Dal)", "Flour (Besan)", "Roasted snacks", "Animal feed"]
+    },
+    "tomato": {
+      "scientific_name": "Solanum lycopersicum",
+      "family": "Solanaceae",
+      "season": "Can be grown year-round, with main seasons being Kharif, Rabi, and summer.",
+      "climate": "Warm season crop. Requires a temperature of 21-27°C. Sensitive to frost and high humidity.",
+      "soil": {
+        "type": "Well-drained sandy loam to light clay soils, rich in organic matter.",
+        "ph": "6.0-7.0",
+        "drainage": "Excellent drainage is necessary to avoid root diseases."
+      },
+      "water_requirement": "600-800mm. Drip irrigation is highly recommended for efficient water use and higher yield.",
+      "fertilizer": {
+        "npk": "120:80:60 kg/ha. Fertigation (application through drip irrigation) is common for hybrids.",
+        "organic": "20-25 tonnes FYM per hectare.",
+        "micronutrients": "Calcium is critical to prevent blossom end rot. Boron and Zinc are also important."
+      },
+      "planting": {
+        "method": "Transplanting of 25-30 day old seedlings from a nursery.",
+        "spacing": "75cm x 60cm for indeterminate hybrids, often with staking or trellis support.",
+        "depth": "Seedlings are planted up to the first true leaves.",
+        "seed_rate": "400-500g/ha."
+      },
+      "diseases": [
+        {"name": "Early Blight", "cause": "Alternaria solani", "symptoms": "Dark brown to black spots with concentric rings ('target spot') on lower leaves.", "control": "Crop rotation, sanitation, spray of Mancozeb or Chlorothalonil."},
+        {"name": "Late Blight", "cause": "Phytophthora infestans", "symptoms": "Large, water-soaked, greenish-black patches on leaves and fruits, common in cooler, moist conditions.", "control": "Use resistant varieties, ensure good air circulation, spray Metalaxyl + Mancozeb."},
+        {"name": "Tomato Leaf Curl Virus (ToLCV)", "cause": "Begomovirus (transmitted by Whitefly)", "symptoms": "Severe stunting of plants, upward curling and yellowing of leaves.", "control": "Control of the whitefly vector using sticky traps and insecticides, use of virus-resistant hybrids."}
+      ],
+      "pests": [
+        {"name": "Fruit Borer", "scientific": "Helicoverpa armigera", "damage": "Larva bores into fruits, making them unfit for consumption.", "control": "Pheromone traps, NPV spray, collection and destruction of infested fruits, spray of Chlorantraniliprole."},
+        {"name": "Whitefly", "scientific": "Bemisia tabaci", "damage": "Sucks sap and acts as a vector for ToLCV.", "control": "Yellow sticky traps, covering nursery beds with nets, spray of Acetamiprid or Diafenthiuron."}
+      ],
+      "harvesting": {
+        "time": "60-70 days after transplanting for the first picking.",
+        "indicators": "Fruits attain a uniform color (red/pink) and size. 'Mature green' stage for long-distance transport.",
+        "method": "Manual picking is done at regular intervals."
+      },
+      "yield": "30-50 tonnes per hectare for hybrids.",
+      "storage": "Mature green tomatoes can be stored at 12-15°C for ripening. Red tomatoes have a short shelf life.",
+      "nutritional_value": {
+        "carbohydrates": "4g per 100g",
+        "protein": "1g per 100g",
+        "calories": "18 per 100g",
+        "lycopene": "High in Lycopene, a powerful antioxidant."
+      },
+      "market_uses": ["Fresh consumption in salads and cooking", "Processing into puree, paste, ketchup, and sauces", "Canning", "Juice"]
+    }
+  },
+  "farming_techniques": {
+    "organic_farming": {
+      "definition": "A holistic production management system that promotes and enhances agro-ecosystem health, including biodiversity, biological cycles, and soil biological activity. It prohibits the use of synthetic fertilizers and pesticides.",
+      "principles": ["Principle of Health", "Principle of Ecology", "Principle of Fairness", "Principle of Care"],
+      "benefits": ["Improved soil health and fertility", "Enhanced biodiversity", "Reduced pollution of soil and water", "Premium price for certified produce", "Climate change resilience"],
+      "challenges": ["Lower yields during conversion period (2-3 years)", "High cost and complexity of certification (e.g., NPOP, PGS-India)", "Higher labor requirement", "Limited availability of organic inputs"],
+      "practices": ["Composting (vermicompost, NADEP)", "Green manuring (e.g., Sesbania, Sunnhemp)", "Crop rotation with legumes", "Biological pest control using bio-pesticides (Neem oil, Beauveria bassiana) and predators", "Mulching"]
+    },
+    "precision_agriculture": {
+      "definition": "A farming management concept based on observing, measuring, and responding to inter and intra-field variability in crops. It uses technology to apply inputs at the right place, at the right time, in the right amount.",
+      "technologies": ["GPS and GIS for mapping", "Remote sensing (Satellite and Drone imagery) for crop health monitoring", "Variable Rate Technology (VRT) for application of fertilizers and pesticides", "Soil moisture sensors and automated irrigation systems", "Yield monitors on combine harvesters"],
+      "benefits": ["Increased input use efficiency (fertilizer, water)", "Reduced cost of cultivation", "Higher crop yields and quality", "Minimized environmental impact", "Improved farm record keeping and decision making"],
+      "applications": ["Soil fertility mapping", "Site-specific nutrient management", "Weed mapping and spot spraying", "Automated irrigation scheduling", "Yield mapping to understand field variability"]
+    },
+    "zero_budget_natural_farming_ZBNF": {
+      "definition": "A method of chemical-free agriculture based on traditional Indian practices, promoted as a low-cost, climate-resilient alternative.",
+      "principles": ["Based on four pillars: Jeevamrutha, Beejamrutha, Acchadana (Mulching), and Whapasa (Soil Aeration)."],
+      "benefits": ["Drastic reduction in input costs, making farming viable for smallholders", "Elimination of chemical pesticides and fertilizers", "Improvement in soil health and ecosystem", "Reduced water requirement"],
+      "practices": [
+        "Jeevamrutha: A fermented microbial culture (cow dung, cow urine, jaggery, pulse flour) used to enhance soil biology.",
+        "Beejamrutha: A microbial coating for seeds (cow dung, urine, lime).",
+        "Acchadana: Mulching with crop residues to conserve soil moisture and improve organic matter.",
+        "Whapasa: Maintaining a balance of air and water vapor in the soil."
+      ]
+    }
+  },
+  "soil_management": {
+    "soil_types_india": {
+      "alluvial_soil": {
+        "characteristics": "Most widespread soil in India. Rich in potash, poor in phosphorus and humus. Highly fertile. Found in the Indo-Gangetic plains and coastal areas.",
+        "suitable_crops": ["Rice", "Wheat", "Sugarcane", "Maize", "Vegetables"],
+        "management": ["Balanced fertilization with NPK and organic matter. Proper irrigation management."]
+      },
+      "black_soil_regur": {
+        "characteristics": "Clayey, deep, and impermeable. High water-holding capacity. Rich in lime, iron, magnesia, and alumina. Poor in phosphorus and nitrogen. Develops deep cracks in summer.",
+        "suitable_crops": ["Cotton", "Soybean", "Sugarcane", "Wheat", "Chickpea"],
+        "management": ["Requires deep ploughing to break clods. Careful irrigation to avoid waterlogging."]
+      },
+      "red_and_yellow_soil": {
+        "characteristics": "Develops on crystalline igneous rocks. Red color due to ferric oxide. Generally poor in nitrogen, phosphorus, and humus. Texture ranges from sandy to clayey.",
+        "suitable_crops": ["Groundnut", "Millets (Ragi)", "Pulses", "Tobacco", "Potato"],
+        "management": ["Requires regular application of fertilizers and organic manures. Liming for acidic red soils."]
+      },
+      "laterite_soil": {
+        "characteristics": "Develops in areas with high temperature and heavy rainfall, leading to intense leaching. Rich in iron and aluminum oxides. Poor in organic matter, nitrogen, phosphate, and calcium.",
+        "suitable_crops": ["Tea", "Coffee", "Rubber", "Cashew", "Coconut"],
+        "management": ["Requires heavy manuring and fertilization. Soil conservation measures are needed to prevent erosion."]
+      }
+    },
+    "ph_management": {
+      "acidic_soils": {
+        "ph_range": "Below 6.5",
+        "problems": ["Aluminum and Manganese toxicity", "Deficiency of Calcium, Magnesium, and Phosphorus."],
+        "correction": ["Application of lime (calcium carbonate) or dolomite as per soil test results.", "Use of acid-tolerant crop varieties."],
+        "locations": ["Common in high rainfall areas of Northeast India, Kerala, and parts of Odisha."]
+      },
+      "alkaline_and_saline_soils": {
+        "ph_range": "Above 7.5 (alkaline), with high salt content (saline).",
+        "problems": ["High concentration of sodium (alkaline/sodic) or other salts (saline) impairs water absorption by roots.", "Deficiency of micronutrients like Zinc and Iron."],
+        "correction": ["Leaching of salts with good quality water.", "Application of gypsum (for sodic soils).", "Planting salt-tolerant crops like barley, sugar beet, and cotton."],
+        "locations": ["Common in arid and semi-arid regions of Punjab, Haryana, UP, and Rajasthan."]
+      }
+    }
+  },
+  "pest_management": {
+    "integrated_pest_management_IPM": {
+      "definition": "An ecosystem-based strategy that focuses on long-term prevention of pests through a combination of techniques such as biological control, habitat manipulation, modification of cultural practices, and use of resistant varieties.",
+      "components": ["Cultural Control (e.g., crop rotation, trap crops)", "Mechanical Control (e.g., handpicking, traps)", "Biological Control", "Chemical Control (used as a last resort based on Economic Threshold Levels - ETL)"],
+      "benefits": ["Reduces reliance on synthetic pesticides", "More economical in the long run", "Minimizes risks to human health and the environment", "Slows the development of pesticide resistance"]
+    },
+    "biological_control": {
+      "predators_and_parasitoids": [
+        {"name": "Trichogramma wasps", "target": "Eggs of lepidopteran pests like bollworms and stem borers.", "usage": "Release of 'Tricho-cards' containing parasitized eggs in the field."},
+        {"name": "Spiders", "target": "Generalist predators of a wide range of insects like hoppers and larvae.", "usage": "Conserve natural populations by avoiding broad-spectrum insecticides."},
+        {"name": "Ladybird Beetles", "target": "Aphids, jassids, mealybugs, and whiteflies.", "usage": "Natural population can be conserved or they can be mass-reared and released."}
+      ],
+      "pathogens": [
+        {"name": "Bacillus thuringiensis (Bt)", "target": "Caterpillars (larvae of moths and butterflies).", "usage": "Commercially available as a spray formulation. The basis for Bt transgenic crops like Bt Cotton."},
+        {"name": "Nuclear Polyhedrosis Virus (NPV)", "target": "Specific to certain pests, e.g., HaNPV for Helicoverpa armigera and SlNPV for Spodoptera litura.", "usage": "Sprayed on crops; larva gets infected upon feeding."},
+        {"name": "Trichoderma spp.", "target": "Fungal pathogens causing soil-borne diseases like wilt and root rot.", "usage": "Applied as seed treatment or mixed with FYM for soil application."}
+      ]
+    }
+  }
+}

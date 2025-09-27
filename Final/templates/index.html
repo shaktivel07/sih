@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoKrishi AI</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevent body scroll */
+        }
+        /* Custom scrollbar for a modern look */
+        #chat-window::-webkit-scrollbar { width: 6px; }
+        #chat-window::-webkit-scrollbar-track { background: transparent; }
+        #chat-window::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+        #chat-window:hover::-webkit-scrollbar-thumb { background: #475569; }
+        
+        .dark #chat-window::-webkit-scrollbar-thumb { background: #475569; }
+        .dark #chat-window:hover::-webkit-scrollbar-thumb { background: #94a3b8; }
+
+        /* Hide mic button if Speech API is not supported */
+        .no-speech-api #mic-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-900 transition-colors duration-300">
+
+    <div id="voice-banner" class="hidden fixed top-0 left-0 right-0 bg-yellow-100 dark:bg-yellow-900 border-b border-yellow-300 dark:border-yellow-700 text-yellow-800 dark:text-yellow-200 p-4 text-center text-sm z-50">
+        <p><strong class="font-semibold">Voice Missing:</strong> To hear responses in <strong id="missing-lang-name" class="underline"></strong>, you may need to install its Text-to-Speech pack in your OS settings and restart your browser. <button id="close-banner-btn" class="font-bold underline ml-4">Dismiss</button></p>
+    </div>
+
+    <div class="flex h-screen w-screen text-slate-800 dark:text-slate-200">
+        
+        <aside id="settings-sidebar" class="absolute inset-y-0 left-0 w-80 bg-slate-50 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 transform transition-transform duration-300 ease-in-out z-40 p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white">User Details</h2>
+                <button id="close-settings-btn" class="p-1 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Please provide your details to begin.</p>
+            
+            <p id="settings-error-msg" class="text-sm text-red-500 font-medium mb-4"></p>
+
+            <form id="user-info-form" class="space-y-6 flex-grow">
+                 <div>
+                    <label for="language-select" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Language</label>
+                    <select id="language-select" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none focus:ring-green-600 focus:border-green-600 sm:text-sm rounded-md">
+                        <option value="">Select Language</option>
+                        <option>English</option>
+                        <option>Hindi (हिन्दी)</option>
+                        <option>Tamil (தமிழ்)</option>
+                        <option>Telugu (తెలుగు)</option>
+                        <option>Kannada (ಕನ್ನಡ)</option>
+                        <option>Malayalam (മലയാളം)</option>
+                        <option>Bengali (বাংলা)</option>
+                        <option>Marathi (मराठी)</option>
+                        <option>Gujarati (ગુજરાતી)</option>
+                        <option>Punjabi (ਪੰਜਾਬੀ)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="phone-number" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Phone Number</label>
+                    <input type="tel" id="phone-number" placeholder="+91 XXXXX XXXXX" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-green-600 focus:border-green-600 sm:text-sm">
+                </div>
+
+                <div>
+                    <label for="location" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Location</label>
+                    <div class="mt-1 flex rounded-md shadow-sm">
+                        <input type="text" id="location-input" placeholder="City or Coordinates..." class="block w-full rounded-none rounded-l-md pl-3 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-green-600 focus:border-green-600 sm:text-sm">
+                        <button type="button" id="get-location-btn" class="-ml-px relative inline-flex items-center space-x-2 px-3 py-2 border border-slate-300 dark:border-slate-600 text-sm font-medium rounded-r-md text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        </button>
+                    </div>
+                    <p id="location-status" class="mt-2 text-xs text-slate-500 dark:text-slate-400">Auto-detect your location.</p>
+                </div>
+            </form>
+        </aside>
+
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-30"></div>
+
+        <div class="flex-1 flex flex-col h-full">
+            <header class="flex-shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between p-4">
+                <div class="flex items-center space-x-4">
+                    <button id="open-settings-btn" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" /></svg>
+                    </button>
+                     <div class="flex items-center space-x-3">
+                         <div class="relative w-10 h-10 flex items-center justify-center bg-green-100 dark:bg-green-900/50 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                         </div>
+                         <div>
+                            <h1 class="text-lg font-bold text-slate-900 dark:text-white">GeoKrishi AI</h1>
+                            <p class="text-xs text-green-600 dark:text-green-400 flex items-center"><span class="w-1.5 h-1.5 bg-current rounded-full mr-1.5"></span>Online</p>
+                         </div>
+                     </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="speak-toggle-btn" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <svg id="speaker-on-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+                        <svg id="speaker-off-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd" /><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>
+                    </button>
+                    <button id="theme-toggle-btn" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                        <svg id="moon-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                    </button>
+                </div>
+            </header>
+
+            <main id="chat-window" class="flex-1 p-6 overflow-y-auto space-y-8 bg-slate-50 dark:bg-slate-800/50">
+                 <div class="bot-message flex items-start gap-4">
+                    <div class="bg-green-600 p-2 rounded-full flex-shrink-0 shadow">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                    </div>
+                    <div class="bg-white dark:bg-slate-700 p-4 rounded-lg rounded-tl-none max-w-lg shadow-sm border border-slate-200 dark:border-slate-600">
+                        <p class="text-sm">Welcome! Please complete your details in the settings panel to begin chatting. You can use the microphone to speak your messages.</p>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="flex-shrink-0 p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700">
+                 <div id="image-preview-container" class="mb-3 hidden">
+                    <div class="relative inline-block bg-slate-200 dark:bg-slate-700 p-1 rounded-lg">
+                        <img id="image-preview" src="" alt="Image preview" class="h-20 w-20 object-cover rounded-md">
+                        <button id="remove-image-btn" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-sm font-bold shadow-md hover:bg-red-600">&times;</button>
+                    </div>
+                </div>
+                <form id="chat-form" class="flex items-center space-x-2">
+                    <input type="file" id="image-input" class="hidden" accept="image/*">
+                    <label for="image-input" class="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    </label>
+                    <button type="button" id="mic-btn" class="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+    
+                    </button>
+                    <input type="text" id="message-input" placeholder="Complete settings to begin..." autocomplete="off" class="flex-1 bg-slate-100 dark:bg-slate-800 border border-transparent rounded-full px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent text-sm">
+                    <button type="submit" class="bg-green-600 text-white p-2.5 rounded-full hover:bg-green-700 disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>
+                    </button>
+                </form>
+            </footer>
+        </div>
+
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- LANGUAGE MAPPING for Web Speech API ---
+        const languageMap = {
+            'English': 'en-US',
+            'Hindi (हिन्दी)': 'hi-IN',
+            'Tamil (தமிழ்)': 'ta-IN',
+            'Telugu (తెలుగు)': 'te-IN',
+            'Kannada (ಕನ್ನಡ)': 'kn-IN',
+            'Malayalam (മലയാളം)': 'ml-IN',
+            'Bengali (বাংলা)': 'bn-IN',
+            'Marathi (मराठी)': 'mr-IN',
+            'Gujarati (ગુજરાતી)': 'gu-IN',
+            'Punjabi (ਪੰਜਾਬੀ)': 'pa-IN'
+        };
+        
+        // --- STATE MANAGEMENT ---
+        const state = {
+            userDetails: { language: '', phoneNumber: '', location: '' },
+            selectedFile: null,
+            isSettingsComplete: false,
+            isListening: false,
+            isSpeakModeEnabled: true, // Speak mode is ON by default
+            voices: []
+        };
+
+        // --- DOM Elements ---
+        const body = document.body;
+        const micBtn = document.getElementById('mic-btn');
+        const speakToggleBtn = document.getElementById('speak-toggle-btn');
+        const speakerOnIcon = document.getElementById('speaker-on-icon');
+        const speakerOffIcon = document.getElementById('speaker-off-icon');
+        const voiceBanner = document.getElementById('voice-banner');
+        const missingLangName = document.getElementById('missing-lang-name');
+        const closeBannerBtn = document.getElementById('close-banner-btn');
+        const docElement = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const settingsSidebar = document.getElementById('settings-sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const openSettingsBtn = document.getElementById('open-settings-btn');
+        const closeSettingsBtn = document.getElementById('close-settings-btn');
+        const settingsErrorMsg = document.getElementById('settings-error-msg');
+        const languageSelect = document.getElementById('language-select');
+        const phoneInput = document.getElementById('phone-number');
+        const locationInput = document.getElementById('location-input');
+        const getLocationBtn = document.getElementById('get-location-btn');
+        const locationStatus = document.getElementById('location-status');
+        const chatWindow = document.getElementById('chat-window');
+        const chatForm = document.getElementById('chat-form');
+        const messageInput = document.getElementById('message-input');
+        const imageInput = document.getElementById('image-input');
+        const imagePreviewContainer = document.getElementById('image-preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const removeImageBtn = document.getElementById('remove-image-btn');
+        const sendButton = chatForm.querySelector('button[type="submit"]');
+
+        closeBannerBtn.addEventListener('click', () => {
+            voiceBanner.classList.add('hidden');
+        });
+
+        // --- SPEECH RECOGNITION (Speech-to-Text) SETUP ---
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                state.isListening = true;
+                micBtn.classList.add('text-red-500', 'animate-pulse');
+                messageInput.placeholder = 'Listening...';
+            };
+
+            recognition.onend = () => {
+                state.isListening = false;
+                micBtn.classList.remove('text-red-500', 'animate-pulse');
+                setFormDisabled(!state.isSettingsComplete); // Resets placeholder
+                if (messageInput.value.trim()) {
+                    chatForm.requestSubmit();
+                }
+            };
+
+            recognition.onresult = (event) => {
+                const latestResult = event.results[event.results.length - 1];
+    
+    // Get the most likely transcription from that set
+    const currentTranscript = latestResult[0].transcript;
+
+    // Update the input field with the current, cleaner transcript
+    messageInput.value = currentTranscript;
+
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                messageInput.placeholder = 'Voice recognition error. Please try again.';
+            };
+
+        } else {
+            console.warn("Speech Recognition API not supported in this browser.");
+            body.classList.add('no-speech-api');
+        }
+
+        micBtn.addEventListener('click', () => {
+            if (!recognition || !state.isSettingsComplete) return;
+            if (state.isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        });
+
+        // --- SPEECH SYNTHESIS (Text-to-Speech) SETUP ---
+        const synth = window.speechSynthesis;
+        const populateVoiceList = () => {
+            state.voices = synth.getVoices();
+        };
+        populateVoiceList();
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        }
+
+        const checkVoiceAvailability = (languageName) => {
+            voiceBanner.classList.add('hidden');
+            const langCode = languageMap[languageName];
+            if (!languageName || !langCode) return;
+
+            // Use a timeout to ensure voices are loaded, as onvoiceschanged can be unreliable
+            setTimeout(() => {
+                const voices = synth.getVoices();
+                if (voices.length === 0) return; // Still no voices, can't check
+
+                const hasVoice = voices.some(voice => voice.lang === langCode || voice.lang.startsWith(langCode.split('-')[0]));
+                if (!hasVoice) {
+                    console.warn(`No TTS voice found for ${languageName} (${langCode})`);
+                    missingLangName.textContent = languageName;
+                    voiceBanner.classList.remove('hidden');
+                }
+            }, 500); // 500ms delay is usually enough
+        };
+
+        const speak = (text) => {
+            if (synth.speaking) synth.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            const langCode = languageMap[state.userDetails.language] || 'en-US';
+            
+            utterance.voice = state.voices.find(voice => voice.lang === langCode) || 
+                              state.voices.find(voice => voice.lang.startsWith(langCode.split('-')[0])) ||
+                              state.voices.find(voice => voice.default);
+            utterance.lang = langCode;
+            synth.speak(utterance);
+        };
+        
+        const applySpeakMode = (isEnabled) => {
+            state.isSpeakModeEnabled = isEnabled;
+            speakerOnIcon.classList.toggle('hidden', !isEnabled);
+            speakerOffIcon.classList.toggle('hidden', isEnabled);
+            if (!isEnabled) synth.cancel(); // Stop any current speech if disabled
+        };
+        
+        speakToggleBtn.addEventListener('click', () => {
+            const newMode = !state.isSpeakModeEnabled;
+            localStorage.setItem('speakMode', newMode);
+            applySpeakMode(newMode);
+        });
+
+        const savedSpeakMode = localStorage.getItem('speakMode') !== 'false'; // default to true
+        applySpeakMode(savedSpeakMode);
+
+        // --- THEME LOGIC ---
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                docElement.classList.add('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                docElement.classList.remove('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        };
+
+        themeBtn.addEventListener('click', () => {
+            const newTheme = docElement.classList.contains('dark') ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(savedTheme);
+
+
+        // --- SETTINGS SIDEBAR & VALIDATION LOGIC ---
+        const toggleSidebar = (forceOpen = false) => {
+            if (forceOpen) {
+                settingsSidebar.classList.remove('-translate-x-full');
+                sidebarOverlay.classList.remove('hidden');
+            } else {
+                settingsSidebar.classList.add('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            }
+        };
+        
+        const validateAndCloseSidebar = () => {
+            const { language, phoneNumber, location } = state.userDetails;
+            if (language && phoneNumber && location) {
+                state.isSettingsComplete = true;
+                settingsErrorMsg.textContent = '';
+                toggleSidebar();
+                setFormDisabled(false);
+            } else {
+                settingsErrorMsg.textContent = 'Please fill in all details to continue.';
+            }
+        };
+
+        openSettingsBtn.addEventListener('click', () => toggleSidebar(true));
+        closeSettingsBtn.addEventListener('click', validateAndCloseSidebar);
+        sidebarOverlay.addEventListener('click', validateAndCloseSidebar);
+        
+        languageSelect.addEventListener('change', (e) => {
+            state.userDetails.language = e.target.value;
+            if (recognition) {
+                recognition.lang = languageMap[e.target.value] || 'en-US';
+            }
+            checkVoiceAvailability(e.target.value);
+        });
+        phoneInput.addEventListener('input', (e) => {
+            state.userDetails.phoneNumber = e.target.value;
+        });
+        locationInput.addEventListener('input', (e) => {
+            state.userDetails.location = e.target.value;
+        });
+
+        // --- GEOLOCATION LOGIC WITH IMPROVED ERROR HANDLING ---
+        getLocationBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                locationStatus.textContent = "Geolocation is not supported by your browser.";
+                return;
+            }
+            if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+                locationStatus.textContent = "Location access requires a secure (https) connection.";
+                alert("For location detection to work, please run this file from a local server (like VS Code's 'Live Server') instead of opening it directly.");
+                return;
+            }
+
+            locationStatus.textContent = "Fetching location...";
+            const options = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => { // Success Callback
+                    const coords = `${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)}`;
+                    locationInput.value = coords;
+                    state.userDetails.location = coords;
+                    locationStatus.textContent = "Location fetched successfully!";
+                },
+                (error) => { // Error Callback
+                    let message = "Failed to get location. ";
+                    switch (error.code) {
+                        case error.PERMISSION_DENIED:
+                            message += "You denied the request for Geolocation.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            message += "Location information is unavailable.";
+                            break;
+                        case error.TIMEOUT:
+                            message += "The request to get user location timed out.";
+                            break;
+                        case error.UNKNOWN_ERROR:
+                            message += "An unknown error occurred.";
+                            break;
+                    }
+                    locationStatus.textContent = message;
+                },
+                options
+            );
+        });
+        
+        // --- CHAT LOGIC ---
+        const scrollToBottom = () => {
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        };
+        const setFormDisabled = (disabled) => {
+            messageInput.disabled = disabled;
+            imageInput.disabled = disabled;
+            sendButton.disabled = disabled;
+            micBtn.disabled = disabled;
+            messageInput.placeholder = disabled ? "Complete settings to begin..." : "Ask about crops, weather, pests...";
+        };
+        setFormDisabled(!state.isSettingsComplete);
+        
+        const createMessageElement = (content, sender) => {
+            const messageWrapper = document.createElement('div');
+            if (sender === 'user') {
+                messageWrapper.className = 'user-message flex justify-end';
+                messageWrapper.innerHTML = `<div class="bg-green-600 text-white p-4 rounded-lg rounded-br-none max-w-lg shadow-sm">${content}</div>`;
+            } else {
+                messageWrapper.className = 'bot-message flex items-start gap-4';
+                messageWrapper.innerHTML = `<div class="bg-green-600 p-2 rounded-full flex-shrink-0 shadow"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg></div><div class="bg-white dark:bg-slate-700 p-4 rounded-lg rounded-tl-none max-w-lg shadow-sm border border-slate-200 dark:border-slate-600"><p class="text-sm">${content}</p></div>`;
+            }
+            chatWindow.appendChild(messageWrapper);
+            scrollToBottom();
+        };
+
+        const resetInput = () => {
+            messageInput.value = '';
+            imageInput.value = '';
+            state.selectedFile = null;
+            imagePreviewContainer.classList.add('hidden');
+            messageInput.focus();
+        };
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const messageText = messageInput.value.trim();
+            if (!messageText && !state.selectedFile) return;
+
+            let userContent = '';
+            if (state.selectedFile) {
+                userContent += `<img src="${URL.createObjectURL(state.selectedFile)}" alt="Uploaded" class="rounded-lg mb-2 max-h-52">`;
+            }
+            if (messageText) {
+                const p = document.createElement('p');
+                p.textContent = messageText;
+                userContent += p.outerHTML;
+            }
+            createMessageElement(userContent, 'user');
+            
+            const formData = new FormData();
+            formData.append('message', messageText);
+            formData.append('language', state.userDetails.language);
+            formData.append('phone', state.userDetails.phoneNumber);
+            formData.append('location', state.userDetails.location);
+            if (state.selectedFile) {
+                formData.append('image', state.selectedFile);
+            }
+
+            resetInput();
+            setFormDisabled(true);
+            
+            try {
+                const response = await fetch('/chat', { method: 'POST', body: formData });
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                createMessageElement(data.response, 'bot');
+                
+                if (state.isSpeakModeEnabled) {
+                    speak(data.response);
+                }
+
+            } catch (error) {
+                const errorMsg = "I'm having trouble connecting. Please try again later.";
+                createMessageElement(errorMsg, 'bot');
+
+                if (state.isSpeakModeEnabled) {
+                    speak(errorMsg);
+                }
+                
+                console.error('Error:', error);
+            } finally {
+                setFormDisabled(false);
+                messageInput.focus();
+            }
+        });
+
+        imageInput.addEventListener('change', () => {
+            if (imageInput.files && imageInput.files[0]) {
+                state.selectedFile = imageInput.files[0];
+                imagePreview.src = URL.createObjectURL(state.selectedFile);
+                imagePreviewContainer.classList.remove('hidden');
+            }
+        });
+
+        removeImageBtn.addEventListener('click', () => {
+            imageInput.value = '';
+            state.selectedFile = null;
+            imagePreviewContainer.classList.add('hidden');
+        });
+        
+    });
+    </script>
+</body>
+</html>
